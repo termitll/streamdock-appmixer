@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>App Volume Mixer</title>
+  <style>
+    :root {
+      --bg: #2d2d2d;
+      --panel: #232323;
+      --input-bg: #1b1b1b;
+      --border: #3d3d3d;
+      --text: #e2e2e2;
+      --muted: #9a9a9a;
+      --accent: #0078ff;
+      --accent-hover: #1a86ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 10px 14px 16px;
+      font-family: "HarmonyOS Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .sdpi-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .sdpi-label {
+      width: 96px;
+      flex: 0 0 96px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .sdpi-control {
+      flex: 1 1 auto;
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      height: 28px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      outline: none;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    button {
+      flex: 0 0 auto;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-family: inherit;
+      color: #ffffff;
+      background: var(--accent);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      margin: -4px 0 10px 104px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .status-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="sdpi-item">
+    <div class="sdpi-label">Target</div>
+    <div class="sdpi-control">
+      <select id="targetSelect">
+        <option value="master">Master Output (Default)</option>
+        <option value="active_window">Active Window (Dynamic)</option>
+        <optgroup id="appsGroup" label="Audio Applications"></optgroup>
+        <option value="__custom__">Custom Process Name...</option>
+      </select>
+      <button id="refreshBtn" type="button" title="Refresh running audio applications">↻</button>
+    </div>
+  </div>
+
+  <div class="sdpi-item">
+    <div class="sdpi-label">Process (.exe)</div>
+    <div class="sdpi-control">
+      <input
+        id="customProcess"
+        type="text"
+        placeholder="e.g. discord.exe, spotify.exe"
+        spellcheck="false"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+  <div class="hint">
+    Leave empty when using Master or Active Window, or enter any <code>.exe</code> name (works even before the app starts).
+  </div>
+
+  <div class="sdpi-item">
+    <div class="sdpi-label">Volume Step</div>
+    <div class="sdpi-control">
+      <select id="stepSelect">
+        <option value="0.01">1%</option>
+        <option value="0.02">2% (Default)</option>
+        <option value="0.05">5%</option>
+        <option value="0.1">10%</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sdpi-item">
+    <div class="sdpi-label">Key Press</div>
+    <div class="sdpi-control">
+      <select id="keyActionSelect">
+        <option value="toggle_mute">Toggle Mute / Unmute (Default)</option>
+        <option value="volume_up">Volume Up (+step)</option>
+        <option value="volume_down">Volume Down (-step)</option>
+      </select>
+    </div>
+  </div>
+  <div class="hint">
+    Knob press always toggles Mute. Key Press applies when assigned to an LCD key.
+  </div>
+
+  <div class="status-box" id="statusBox">
+    Connecting to Stream Dock...
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.custom.appmixer",
+  "Name": "App Volume Mixer",
+  "Description": "Per-application volume, mute, playback, seek, and track controls via rotary knobs and keys",
+  "Author": "Custom",
+  "Version": "0.2.0",
+  "SDKVersion": 2,
+  "Category": "Audio",
+  "Icon": "assets/plugin-icon",
+  "CodePath": "streamdock-appmixer.exe",
+  "CodePathWin": "streamdock-appmixer.exe",
+  "PropertyInspectorPath": "pi/index.html",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.0"
+  },
+  "Actions": [
+    {
+      "UUID": "com.custom.appmixer.volume",
+      "Name": "App Volume",
+      "Tooltip": "Adjust volume and mute for an application, active window, or master output",
+      "Icon": "assets/action-icon",
+      "Controllers": ["Knob", "Keypad"],
+      "PropertyInspectorPath": "pi/index.html",
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "assets/state-default",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.appmixer.playpause",
+      "Name": "Play / Pause",
+      "Tooltip": "Toggle playback (press) and seek or skip tracks (if placed on a knob)",
+      "Icon": "assets/playpause",
+      "Controllers": ["Keypad", "Knob"],
+      "PropertyInspectorPath": "pi/media.html",
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "assets/playpause",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.appmixer.prevtrack",
+      "Name": "Previous Track",
+      "Tooltip": "Skip to the previous track",
+      "Icon": "assets/prevtrack",
+      "Controllers": ["Keypad", "Knob"],
+      "PropertyInspectorPath": "pi/media.html",
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "assets/prevtrack",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.appmixer.nexttrack",
+      "Name": "Next Track",
+      "Tooltip": "Skip to the next track",
+      "Icon": "assets/nexttrack",
+      "Controllers": ["Keypad", "Knob"],
+      "PropertyInspectorPath": "pi/media.html",
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "assets/nexttrack",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.appmixer.seekback",
+      "Name": "Seek Backward",
+      "Tooltip": "Rewind playback by N seconds (or scrub backward/forward on a knob)",
+      "Icon": "assets/seekback",
+      "Controllers": ["Keypad", "Knob"],
+      "PropertyInspectorPath": "pi/media.html",
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "assets/seekback",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    },
+    {
+      "UUID": "com.custom.appmixer.seekforward",
+      "Name": "Seek Forward",
+      "Tooltip": "Fast-forward playback by N seconds (or scrub backward/forward on a knob)",
+      "Icon": "assets/seekforward",
+      "Controllers": ["Keypad", "Knob"],
+      "PropertyInspectorPath": "pi/media.html",
+      "SupportedInMultiActions": true,
+      "States": [
+        {
+          "Image": "assets/seekforward",
+          "TitleAlignment": "bottom",
+          "FontSize": "10"
+        }
+      ]
+    }
+  ]
+}

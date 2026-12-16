@@ -1,0 +1,5 @@
+/target/
+*.log
+plugin/com.custom.appmixer.sdPlugin/*.exe
+plugin/com.custom.appmixer.sdPlugin/*.pdb
+plugin/com.custom.appmixer.sdPlugin/*.log
