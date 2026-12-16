@@ -41,7 +41,22 @@ scripts/
 └── build-plugin.ps1   # Release build, bundle staging, and installation script
 ```
 
-## Build & Install (Windows)
+## Quick Install (Prebuilt Plugin)
+
+A prebuilt Windows x64 binary is included in [`plugin/com.custom.appmixer.sdPlugin`](plugin/com.custom.appmixer.sdPlugin) (and packaged in [GitHub Releases](https://github.com/termitll/streamdock-appmixer/releases)).
+
+1. Close **Stream Dock** completely (including from the system tray).
+2. Copy `plugin/com.custom.appmixer.sdPlugin` into:
+   ```text
+   %APPDATA%\HotSpot\StreamDock\plugins\
+   ```
+   Or via PowerShell from the cloned repository:
+   ```powershell
+   Copy-Item -Recurse -Force ".\plugin\com.custom.appmixer.sdPlugin" "$env:APPDATA\HotSpot\StreamDock\plugins\"
+   ```
+3. Launch **Stream Dock** — actions appear under the **Audio** category on both **Knob** and **Key** tabs.
+
+## Build & Install from Source (Windows)
 
 Build, run tests, and stage the `.sdPlugin` bundle without installing:
 
